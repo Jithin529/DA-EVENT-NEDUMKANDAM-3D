@@ -1,17 +1,18 @@
+
 plugins {
     id 'com.android.application'
 }
 
 android {
-    namespace 'com.example.daevent'
+    namespace 'com.daevents.studio'
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.example.daevent"
-        minSdk 24
+        applicationId 'com.daevents.studio'
+        minSdk 23
         targetSdk 35
         versionCode 1
-        versionName "1.0"
+        versionName '1.0'
     }
 
     compileOptions {
@@ -19,3 +20,4 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 }
+

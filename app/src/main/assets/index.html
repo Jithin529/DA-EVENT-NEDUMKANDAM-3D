@@ -2,116 +2,175 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DA EVENTS 3D Studio — Christian Wedding Stage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<title>DA EVENTS — Studio & Business Manager</title>
 <style>
-:root{--gold:#c8a45d;--ink:#171717;--panel:#242424;--muted:#b8b8b8}
-*{box-sizing:border-box}body{margin:0;background:#101010;color:#fff;font:14px Arial,sans-serif}
-header{height:62px;padding:10px 18px;background:#171717;border-bottom:1px solid #393939;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:800;letter-spacing:2px;color:#e4c77e}.brand small{display:block;color:#ddd;font-weight:400;letter-spacing:1px;font-size:10px;margin-top:3px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid #6e5a32;background:#302817;color:#f6e6bd;padding:9px 12px;border-radius:7px;cursor:pointer}button:hover{background:#4a3a20}
-main{display:grid;grid-template-columns:235px 1fr 245px;height:calc(100vh - 62px);min-height:560px}
-aside{background:#1b1b1b;padding:14px;overflow:auto;border-right:1px solid #333}aside.right{border-right:0;border-left:1px solid #333}
-h3{font-size:12px;color:#e5c77e;letter-spacing:1.3px;margin:8px 0 12px}
-.item{padding:10px;background:#292929;border:1px solid #3b3b3b;border-radius:8px;margin:7px 0;cursor:pointer}
-.item:hover{border-color:var(--gold)}.item b{display:block;margin-bottom:4px}.item span{font-size:11px;color:#aaa}
-#viewport{position:relative;min-width:0;background:radial-gradient(ellipse at center,#777 0,#333 50%,#171717 100%);overflow:hidden}
-#scene{width:100%;height:100%;display:block}
-.hint{position:absolute;left:14px;bottom:12px;background:#111c;padding:9px 12px;border-radius:8px;color:#ddd;font-size:11px;pointer-events:none}
-.panel{background:#292929;border:1px solid #444;border-radius:8px;padding:11px;margin:9px 0}
-label{display:block;color:#ccc;font-size:12px;margin:10px 0 5px}
-input,select{width:100%;background:#151515;color:white;border:1px solid #555;border-radius:6px;padding:8px}
-.row{display:flex;gap:7px}.row button{flex:1}
-#status{font-size:11px;color:#bdbdbd;line-height:1.5}.gold{color:#e5c77e}
-@media(max-width:850px){main{grid-template-columns:170px 1fr;height:auto;min-height:calc(100vh - 62px)}aside.right{grid-column:1 / -1;border-left:0;border-top:1px solid #333;display:grid;grid-template-columns:1fr 1fr;gap:10px}#viewport{height:65vh;min-height:430px}aside{padding:10px}.actions button{padding:7px;font-size:11px}}
-@media(max-width:540px){main{grid-template-columns:125px 1fr}header{padding:8px}.brand{font-size:12px}.item{padding:7px;font-size:11px}.item span{font-size:10px}.actions{gap:4px}}
+:root{--gold:#c8a45d;--gold2:#ead39a;--bg:#101010;--panel:#1d1d1d;--panel2:#282828;--line:#3c3c3c;--muted:#aaa;--green:#4caf83;--red:#e06d6d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f4ed;font:14px Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #705b32;background:#302817;color:#f6e6bd;padding:9px 12px;border-radius:7px}button:hover{background:#49391f}button.secondary{background:#252525;border-color:#555;color:#eee}button.danger{background:#351d1d;border-color:#754343;color:#ffdada}button.good{background:#193528;border-color:#38684f;color:#d7ffea}
+header{position:sticky;top:0;z-index:5;background:#171717;border-bottom:1px solid var(--line);padding:11px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:2px;color:var(--gold2)}.brand small{display:block;font-size:10px;color:#ccc;font-weight:400;letter-spacing:1px;margin-top:3px}
+nav{display:flex;gap:6px;overflow:auto;padding:10px;background:#181818;border-bottom:1px solid #333}nav button{white-space:nowrap;font-size:12px}nav button.active{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:bold}
+main{padding:14px;max-width:1500px;margin:auto}.tab{display:none}.tab.active{display:block}.heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 14px}.heading h2{margin:0;color:var(--gold2);font-size:18px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}.card h3{color:var(--gold2);font-size:13px;letter-spacing:1px;margin:0 0 12px}.stat{font-size:25px;font-weight:bold;color:var(--gold2)}.statlabel{font-size:11px;color:var(--muted);margin-top:5px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.field label{display:block;color:#ccc;font-size:11px;margin:8px 0 5px}.field input,.field select,.field textarea,input,select,textarea{width:100%;background:#111;color:#fff;border:1px solid #555;border-radius:6px;padding:9px;min-width:0}.field textarea{min-height:70px;resize:vertical}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.tablewrap{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:9px;border-bottom:1px solid #393939;font-size:12px;vertical-align:middle}th{color:var(--gold2);background:#242424}td small{color:var(--muted)}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#333;color:#ddd;font-size:10px}.pill.green{background:#173728;color:#a8e8c5}.pill.red{background:#421f1f;color:#ffc2c2}.empty{padding:18px;text-align:center;color:#999}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{font-size:11px;color:#bbb;line-height:1.5}.toolbar{display:flex;gap:7px;flex-wrap:wrap}.hide{display:none!important}
+#stageLayout{display:grid;grid-template-columns:190px minmax(0,1fr) 220px;gap:10px;min-height:600px}.side{background:#1b1b1b;border:1px solid #333;border-radius:9px;padding:10px;overflow:auto}.decor{padding:9px;background:#292929;border:1px solid #444;border-radius:7px;margin:6px 0;cursor:pointer}.decor:hover{border-color:var(--gold)}#viewport{position:relative;min-width:0;height:600px;background:radial-gradient(ellipse,#777,#222);border-radius:9px;overflow:hidden}#scene{width:100%;height:100%;display:block}.hint{position:absolute;bottom:10px;left:10px;background:#111b;padding:8px;border-radius:6px;font-size:10px;pointer-events:none}.side label{display:block;color:#ccc;font-size:11px;margin:9px 0 4px}.side input,.side select{width:100%;background:#111;color:white;border:1px solid #555;padding:7px;border-radius:5px}
+#videoPreview{width:100%;max-height:460px;background:#080808;border-radius:8px;object-fit:contain}.mediaStage{background:#090909;border:1px dashed #666;border-radius:9px;min-height:220px;display:grid;place-items:center;padding:10px}
+footer{text-align:center;color:#777;padding:20px;font-size:10px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#stageLayout{grid-template-columns:145px 1fr}#stageLayout .rightSide{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}#viewport{height:55vh;min-height:400px}}
+@media(max-width:600px){header{align-items:flex-start}.grid,.two{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}main{padding:9px}#stageLayout{grid-template-columns:105px minmax(0,1fr);gap:6px}.side{padding:7px}.decor{padding:6px;font-size:10px}#viewport{height:52vh;min-height:350px}#stageLayout .rightSide{display:block}nav{padding:7px}nav button{padding:8px;font-size:10px}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand">DA EVENTS <small>3D STUDIO · WHITE & GOLD PREMIUM</small></div>
- <div class="actions"><button id="reset">Reset view</button><button id="preview">Customer preview</button><button id="save">Save design</button></div>
-</header>
+<header><div class="brand">DA EVENTS <small>3D STUDIO · HIRING · STAFF · BOOKINGS</small></div><div class="toolbar"><button class="secondary" onclick="exportBackup()">Backup</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Restore</button><input id="restoreFile" class="hide" type="file" accept="application/json"></div></header>
+<nav>
+<button class="active" data-tab="home">Dashboard</button><button data-tab="stageTab">3D Stage Studio</button><button data-tab="staffTab">Staff & Attendance</button><button data-tab="rentalTab">Hiring / Returns</button><button data-tab="bookingTab">Bookings & Billing</button><button data-tab="videoTab">Reels Editor</button>
+</nav>
 <main>
-<aside>
- <h3>ADD DECORATION</h3>
- <div class="item" data-kind="sofa"><b>🤍 Bride & Groom Sofa</b><span>Add a white stage sofa</span></div>
- <div class="item" data-kind="flower"><b>🌸 Flower Arrangement</b><span>White floral cluster</span></div>
- <div class="item" data-kind="pillar"><b>🏛 Gold Pillar</b><span>Decorative pillar</span></div>
- <div class="item" data-kind="arch"><b>✨ Floral Arch</b><span>Gold arch with flowers</span></div>
- <div class="item" data-kind="cross"><b>✝ Christian Cross</b><span>Gold cross backdrop</span></div>
- <div class="item" data-kind="light"><b>💡 Floor Light</b><span>Warm stage light</span></div>
- <h3>HOW TO USE</h3>
- <div class="panel" id="status">Tap an item to add it. Select an object in the 3D stage, then edit its position, size and rotation on the right. Drag to orbit; scroll to zoom.</div>
-</aside>
-<section id="viewport"><canvas id="scene"></canvas><div class="hint">Drag to rotate · Scroll to zoom · Tap an object to select</div></section>
-<aside class="right">
- <div>
-  <h3>SELECTED OBJECT</h3>
-  <div class="panel"><div id="selectedName" class="gold">No object selected</div>
-   <label>Position X</label><input id="posX" type="range" min="-5" max="5" step=".1" value="0">
-   <label>Position Z</label><input id="posZ" type="range" min="-3" max="3" step=".1" value="0">
-   <label>Size</label><input id="scale" type="range" min=".5" max="2" step=".05" value="1">
-   <label>Rotation</label><input id="rotation" type="range" min="-180" max="180" step="5" value="0">
-   <div class="row" style="margin-top:10px"><button id="delete">Delete</button><button id="duplicate">Duplicate</button></div>
-  </div>
+<section id="home" class="tab active">
+ <div class="heading"><h2>DA EVENTS Business Dashboard</h2><span class="pill green">Local device storage</span></div>
+ <div class="grid">
+  <div class="card"><div class="stat" id="statStaff">0</div><div class="statlabel">STAFF MEMBERS</div></div>
+  <div class="card"><div class="stat" id="statItems">0</div><div class="statlabel">RENTAL ITEMS</div></div>
+  <div class="card"><div class="stat" id="statPending">0</div><div class="statlabel">ITEMS CURRENTLY OUT</div></div>
+  <div class="card"><div class="stat" id="statBookings">0</div><div class="statlabel">BOOKINGS</div></div>
+  <div class="card"><div class="stat" id="statDue">₹0</div><div class="statlabel">BOOKING BALANCE</div></div>
+  <div class="card"><div class="stat" id="statReturns">0</div><div class="statlabel">RETURN ENTRIES</div></div>
  </div>
- <div>
-  <h3>STAGE SETTINGS</h3>
-  <div class="panel">
-   <label>Stage width (metres)</label><input id="stageWidth" type="number" min="4" max="16" value="10">
-   <label>Stage depth (metres)</label><input id="stageDepth" type="number" min="2" max="8" value="4">
-   <label>Theme</label><select id="theme"><option>White & Gold Premium</option><option>White & Green Floral</option><option>Ivory & Champagne</option></select>
-   <button id="applyStage" style="width:100%;margin-top:10px">Apply stage size</button>
-  </div>
+ <div class="two" style="margin-top:12px"><div class="card"><h3>QUICK ACTIONS</h3><div class="actions"><button onclick="showTab('bookingTab')">＋ New Booking</button><button onclick="showTab('rentalTab')">＋ Issue Rental Items</button><button onclick="showTab('staffTab')">＋ Add Staff</button><button onclick="showTab('stageTab')">Open 3D Studio</button></div></div><div class="card"><h3>IMPORTANT</h3><p class="note">This version stores data in this browser/device. Use Backup regularly to save a copy. For multi-phone staff login, cloud sync, secure accounts, GST invoices and real AI video generation, a secure backend/API is required.</p></div></div>
+</section>
+
+<section id="stageTab" class="tab">
+ <div class="heading"><h2>3D Wedding Stage Designer</h2><div class="toolbar"><button id="resetView">Reset View</button><button id="customerPreview">Customer Preview</button><button id="saveStage">Save Design</button><button id="loadStage" class="secondary">Load Design</button></div></div>
+ <div id="stageLayout">
+  <aside class="side"><h3 style="color:var(--gold2)">ADD DECORATION</h3>
+   <div class="decor" data-kind="sofa">🤍 Bride & Groom Sofa</div><div class="decor" data-kind="flower">🌸 Flower Arrangement</div><div class="decor" data-kind="pillar">🏛 Gold Pillar</div><div class="decor" data-kind="arch">✨ Floral Arch</div><div class="decor" data-kind="cross">✝ Christian Cross</div><div class="decor" data-kind="light">💡 Floor Light</div>
+   <p class="note">Tap an item to add. Drag to orbit; scroll to zoom.</p>
+  </aside>
+  <section id="viewport"><canvas id="scene"></canvas><div class="hint">DRAG TO ROTATE · SCROLL TO ZOOM · TAP OBJECT TO SELECT</div></section>
+  <aside class="side rightSide"><div><h3 style="color:var(--gold2)">SELECTED OBJECT</h3><div id="selectedName" class="muted">No object selected</div>
+   <label>Position X</label><input id="posX" type="range" min="-7" max="7" step=".1" value="0"><label>Position Z</label><input id="posZ" type="range" min="-4" max="4" step=".1" value="0"><label>Size</label><input id="objScale" type="range" min=".4" max="2.5" step=".05" value="1"><label>Rotation</label><input id="rotation" type="range" min="-180" max="180" step="5" value="0">
+   <div class="actions"><button id="deleteObj" class="danger">Delete</button><button id="duplicateObj">Duplicate</button></div>
+  </div><div><h3 style="color:var(--gold2)">STAGE SETTINGS</h3><label>Width (metres)</label><input id="stageWidth" type="number" min="4" max="16" value="10"><label>Depth (metres)</label><input id="stageDepth" type="number" min="2" max="8" value="4"><label>Theme</label><select id="stageTheme"><option>White & Gold Premium</option><option>White & Green Floral</option><option>Ivory & Champagne</option></select><button id="applyStage" style="width:100%;margin-top:10px">Apply Stage Size</button></div></aside>
  </div>
-</aside>
+</section>
+
+<section id="staffTab" class="tab">
+ <div class="heading"><h2>Staff Management & Attendance</h2><span class="pill">Admin access</span></div>
+ <div class="two">
+  <div class="card"><h3>ADD STAFF MEMBER</h3><div class="formgrid"><div class="field"><label>Staff name</label><input id="staffName" placeholder="Full name"></div><div class="field"><label>Phone</label><input id="staffPhone" placeholder="Phone number"></div><div class="field"><label>Role</label><input id="staffRole" placeholder="Decorator / Driver / Manager"></div><div class="field"><label>Daily wage (₹)</label><input id="staffWage" type="number" min="0" placeholder="0"></div></div><div class="actions"><button id="addStaff">Add Staff</button></div></div>
+  <div class="card"><h3>MARK ATTENDANCE</h3><div class="field"><label>Staff member</label><select id="attStaff"></select></div><div class="field"><label>Date</label><input id="attDate" type="date"></div><div class="field"><label>Status</label><select id="attStatus"><option>Present</option><option>Half Day</option><option>Absent</option><option>Leave</option></select></div><button id="markAttendance" style="margin-top:10px">Save Attendance</button><p class="note">Staff can be marked by an admin even if they do not own a smartphone. Biometric device integration is not included in this offline version.</p></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>STAFF LIST</h3><div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Role</th><th>Daily wage</th><th>Action</th></tr></thead><tbody id="staffRows"></tbody></table></div></div>
+ <div class="card" style="margin-top:12px"><h3>ATTENDANCE REGISTER</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>Staff</th><th>Status</th><th>Action</th></tr></thead><tbody id="attendanceRows"></tbody></table></div></div>
+</section>
+
+<section id="rentalTab" class="tab">
+ <div class="heading"><h2>Hiring / Rental Item Management</h2><span class="pill">Partial returns supported</span></div>
+ <div class="two">
+  <div class="card"><h3>ADD RENTAL ITEM / STOCK</h3><div class="formgrid"><div class="field"><label>Item name</label><input id="itemName" placeholder="Chair / Desk / Light"></div><div class="field"><label>Total stock quantity</label><input id="itemQty" type="number" min="0" placeholder="100"></div><div class="field"><label>Rental rate (₹ / item)</label><input id="itemRate" type="number" min="0" placeholder="10"></div><div class="field"><label>Unit</label><input id="itemUnit" placeholder="Nos / Feet / Set" value="Nos"></div></div><button id="addItem" style="margin-top:10px">Save Item</button></div>
+  <div class="card"><h3>ISSUE ITEMS TO CUSTOMER</h3><div class="field"><label>Customer / Event</label><input id="issueCustomer" placeholder="Customer name / event"></div><div class="formgrid"><div class="field"><label>Rental item</label><select id="issueItem"></select></div><div class="field"><label>Quantity issued</label><input id="issueQty" type="number" min="1" value="1"></div><div class="field"><label>Issue date</label><input id="issueDate" type="date"></div><div class="field"><label>Expected return</label><input id="issueDue" type="date"></div></div><button id="issueStock" style="margin-top:10px">Issue Items</button></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>ACTIVE RENTALS & PARTIAL RETURN ENTRY</h3><p class="note">Example: 10 desks issued → enter 6 returned today → pending becomes 4. Later enter 4 more. Each return is saved separately.</p><div class="tablewrap"><table><thead><tr><th>Customer / Event</th><th>Item</th><th>Issued</th><th>Returned</th><th>Pending</th><th>Return quantity</th><th>Action</th></tr></thead><tbody id="rentalRows"></tbody></table></div></div>
+ <div class="card" style="margin-top:12px"><h3>RETURN HISTORY</h3><div class="tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Item</th><th>Returned qty</th></tr></thead><tbody id="returnRows"></tbody></table></div></div>
+ <div class="card" style="margin-top:12px"><h3>ITEM STOCK</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Total</th><th>Available</th><th>Rate</th><th>Unit</th></tr></thead><tbody id="itemRows"></tbody></table></div></div>
+</section>
+
+<section id="bookingTab" class="tab">
+ <div class="heading"><h2>Customer Booking & Billing</h2></div>
+ <div class="two">
+  <div class="card"><h3>CREATE BOOKING / QUOTATION</h3><div class="formgrid"><div class="field"><label>Customer name</label><input id="bookCustomer" placeholder="Customer name"></div><div class="field"><label>Phone</label><input id="bookPhone" placeholder="Phone"></div><div class="field"><label>Event type</label><select id="bookType"><option>Wedding</option><option>Engagement</option><option>Birthday</option><option>Corporate Event</option><option>Other</option></select></div><div class="field"><label>Event date</label><input id="bookDate" type="date"></div><div class="field"><label>Venue</label><input id="bookVenue" placeholder="Venue / location"></div><div class="field"><label>Total amount (₹)</label><input id="bookTotal" type="number" min="0" placeholder="0"></div><div class="field"><label>Advance received (₹)</label><input id="bookAdvance" type="number" min="0" value="0"></div></div><div class="field"><label>Work details</label><textarea id="bookDetails" placeholder="Stage, lighting, sound, pandal, decoration..."></textarea></div><button id="addBooking" style="margin-top:10px">Save Booking</button></div>
+  <div class="card"><h3>BOOKING SUMMARY</h3><div class="stat" id="bookingCount">0</div><div class="statlabel">TOTAL BOOKINGS</div><p class="muted">Keep customer, event date, agreed amount and advance together. Balance is calculated automatically.</p><div class="actions"><button class="secondary" onclick="exportBookings()">Export Booking CSV</button></div></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>BOOKING REGISTER & BALANCE</h3><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Event / Date</th><th>Phone</th><th>Total</th><th>Advance</th><th>Balance</th><th>Action</th></tr></thead><tbody id="bookingRows"></tbody></table></div></div>
+</section>
+
+<section id="videoTab" class="tab">
+ <div class="heading"><h2>DA EVENTS Reels Editor</h2><span class="pill">Vertical 9:16 workflow</span></div>
+ <div class="two">
+  <div class="card"><h3>ADD PHOTOS / VIDEOS</h3><div class="field"><label>Select media files</label><input id="mediaFiles" type="file" accept="image/*,video/*" multiple></div><div id="mediaList" class="note">No media selected.</div><div class="mediaStage" style="margin-top:10px"><video id="videoPreview" controls playsinline class="hide"></video><img id="imagePreview" class="hide" style="max-width:100%;max-height:420px;object-fit:contain"><span id="previewPlaceholder" class="muted">Select a photo or video to preview</span></div></div>
+  <div class="card"><h3>REEL SETTINGS</h3><div class="field"><label>Template</label><select id="reelTemplate"><option>Black & Gold Premium</option><option>White & Gold Wedding</option><option>Floral Romantic</option><option>Fast Event Highlights</option></select></div><div class="field"><label>Caption / business text</label><textarea id="reelCaption">DA EVENTS NEDUMKANDAM
+YOUR DREAM, OUR RESPONSIBILITY</textarea></div><div class="field"><label>Music file (use music you have rights to)</label><input id="musicFile" type="file" accept="audio/*"></div><div class="field"><label>Transition style</label><select id="reelTransition"><option>Fade</option><option>Slide</option><option>Cut</option></select></div><div class="field"><label>Export format</label><select id="reelFormat"><option>9:16 Vertical (1080 × 1920)</option><option>1:1 Square (1080 × 1080)</option><option>16:9 Landscape (1920 × 1080)</option></select></div><div class="actions"><button id="saveReelProject">Save Reel Project</button><button class="secondary" id="downloadReelSettings">Export Edit Plan</button></div><p class="note">This editor organises your media, caption, template, music and edit plan. It does not yet perform AI scene selection, automatic transitions or final MP4 rendering. Those require a video-rendering engine and AI service connection.</p></div>
+ </div>
+</section>
 </main>
+<footer>DA EVENTS · NEDUMKANDAM · YOUR DREAM, OUR RESPONSIBILITY</footer>
+
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-const canvas=document.querySelector('#scene'), viewport=document.querySelector('#viewport');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x777777);
-const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(10,8,13);
-const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,2,0);controls.enableDamping=true;
-scene.add(new THREE.HemisphereLight(0xffffff,0x55505a,2));
-const key=new THREE.DirectionalLight(0xffedcc,3);key.position.set(-5,10,7);key.castShadow=true;scene.add(key);
-const fill=new THREE.PointLight(0xffffff,90,30);fill.position.set(4,6,-4);scene.add(fill);
-const gold=new THREE.MeshStandardMaterial({color:0xc8a45d,metalness:.72,roughness:.28});
-const white=new THREE.MeshStandardMaterial({color:0xf4f0e8,roughness:.55});
-const flowerMat=new THREE.MeshStandardMaterial({color:0xfffaf4,roughness:.8});
-const green=new THREE.MeshStandardMaterial({color:0x667b57,roughness:.8});
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x777777,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.13;floor.receiveShadow=true;scene.add(floor);
-let stageW=10,stageD=4,stage;
-function makeStage(){if(stage)scene.remove(stage);stage=new THREE.Group();const base=new THREE.Mesh(new THREE.BoxGeometry(stageW,.35,stageD),white);base.position.y=.18;base.receiveShadow=true;base.castShadow=true;stage.add(base);
-const trim=new THREE.Mesh(new THREE.BoxGeometry(stageW+.05,.09,stageD+.05),gold);trim.position.y=.39;stage.add(trim);
-const back=new THREE.Mesh(new THREE.BoxGeometry(stageW,.12,.16),gold);back.position.set(0,.52,-stageD/2+.12);stage.add(back);scene.add(stage)}
-makeStage();
-const objects=[];let selected=null;const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
-function mat(kind){return kind==='gold'?gold:kind==='green'?green:kind==='flower'?flowerMat:white}
-function addMesh(parent,geo,material,pos){const m=new THREE.Mesh(geo,material);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-function build(kind){
- const g=new THREE.Group();let name=kind;
- if(kind==='sofa'){name='Bride & Groom Sofa';addMesh(g,new THREE.BoxGeometry(2.5,.35,.85),white,[0,.85,0]);addMesh(g,new THREE.BoxGeometry(2.5,1,.22),white,[0,1.35,-.34]);for(const x of [-1.05,1.05])addMesh(g,new THREE.BoxGeometry(.35,.8,.9),white,[x,1.15,0]);for(const x of [-.95,.95])addMesh(g,new THREE.CylinderGeometry(.06,.06,.55,12),gold,[x,.45,.25]);}
- if(kind==='flower'){name='White Flower Arrangement';for(let i=0;i<13;i++){let a=i*2.4,r=.18+(i%4)*.09;addMesh(g,new THREE.SphereGeometry(.22,12,10),flowerMat,[Math.cos(a)*r,.65+(i%5)*.13,Math.sin(a)*r]);}for(let i=0;i<5;i++)addMesh(g,new THREE.SphereGeometry(.12,10,8),green,[(i-2)*.18,.35,0]);}
- if(kind==='pillar'){name='Gold Decorative Pillar';addMesh(g,new THREE.CylinderGeometry(.22,.28,2.5,20),gold,[0,1.25,0]);addMesh(g,new THREE.CylinderGeometry(.34,.34,.15,20),gold,[0,.12,0]);addMesh(g,new THREE.CylinderGeometry(.34,.34,.15,20),gold,[0,2.38,0]);}
- if(kind==='arch'){name='Gold Floral Arch';const curve=new THREE.TorusGeometry(1.65,.07,12,48,Math.PI);const arc=addMesh(g,curve,gold,[0,2.05,0]);arc.rotation.z=Math.PI;for(let i=0;i<16;i++){let a=Math.PI+i*Math.PI/15;addMesh(g,new THREE.SphereGeometry(.16,12,10),flowerMat,[1.65*Math.cos(a),2.05+1.65*Math.sin(a),0]);}}
- if(kind==='cross'){name='Christian Cross';addMesh(g,new THREE.BoxGeometry(.28,2.6,.18),gold,[0,1.8,0]);addMesh(g,new THREE.BoxGeometry(1.55,.28,.2),gold,[0,2.2,0]);}
- if(kind==='light'){name='Warm Floor Light';const c=addMesh(g,new THREE.CylinderGeometry(.28,.36,.25,20),gold,[0,.13,0]);addMesh(g,new THREE.SphereGeometry(.22,16,12),new THREE.MeshStandardMaterial({color:0xffe4a0,emissive:0xffb52e,emissiveIntensity:1.2}),[0,.38,0]);}
- g.userData={kind,name};g.position.set((Math.random()-.5)*3,.42,(Math.random()-.5)*1.6);scene.add(g);objects.push(g);select(g);return g;
+
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+let db=JSON.parse(localStorage.getItem('daevents_db_v1')||'{"staff":[],"attendance":[],"items":[],"rentals":[],"returns":[],"bookings":[]}');
+function persist(){localStorage.setItem('daevents_db_v1',JSON.stringify(db));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='stageTab')setTimeout(resize3D,60)}
+window.showTab=showTab;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* STAFF */
+$('addStaff').onclick=()=>{let name=$('staffName').value.trim();if(!name)return alert('Enter staff name');db.staff.push({id:crypto.randomUUID(),name,phone:$('staffPhone').value,role:$('staffRole').value,wage:+$('staffWage').value||0});['staffName','staffPhone','staffRole','staffWage'].forEach(id=>$(id).value='');persist()};
+$('markAttendance').onclick=()=>{let staff=db.staff.find(x=>x.id===$('attStaff').value);if(!staff)return alert('Add/select staff first');let date=$('attDate').value||today();db.attendance.push({id:crypto.randomUUID(),staffId:staff.id,staff:staff.name,date,status:$('attStatus').value});persist()};
+function deleteRow(arr,id){if(confirm('Delete this record?')){db[arr]=db[arr].filter(x=>x.id!==id);persist()}}
+/* RENTALS */
+$('addItem').onclick=()=>{let name=$('itemName').value.trim(),qty=+$('itemQty').value;if(!name||qty<0)return alert('Enter item name and valid stock');let old=db.items.find(x=>x.name.toLowerCase()===name.toLowerCase());if(old){old.total+=qty;old.rate=+$('itemRate').value||old.rate;old.unit=$('itemUnit').value||old.unit}else db.items.push({id:crypto.randomUUID(),name,total:qty,rate:+$('itemRate').value||0,unit:$('itemUnit').value||'Nos'});['itemName','itemQty','itemRate'].forEach(id=>$(id).value='');persist()};
+$('issueStock').onclick=()=>{let item=db.items.find(x=>x.id===$('issueItem').value),qty=+$('issueQty').value;if(!item||qty<1)return alert('Select item and quantity');let available=item.total-db.rentals.filter(r=>r.itemId===item.id).reduce((a,r)=>a+(r.issued-r.returned),0);if(qty>available)return alert('Not enough available stock. Available: '+available);db.rentals.push({id:crypto.randomUUID(),customer:$('issueCustomer').value.trim()||'Customer',itemId:item.id,item:item.name,issued:qty,returned:0,date:$('issueDate').value||today(),due:$('issueDue').value||''});persist()};
+function returnItem(id){let r=db.rentals.find(x=>x.id===id);if(!r)return;let pending=r.issued-r.returned;let q=Number(prompt(`How many ${r.item} returned now? Pending: ${pending}`));if(!Number.isInteger(q)||q<1)return;if(q>pending)return alert('Return quantity cannot exceed pending quantity');r.returned+=q;db.returns.push({id:crypto.randomUUID(),rentalId:r.id,customer:r.customer,item:r.item,qty:q,date:today()});persist()}
+/* BOOKINGS */
+$('addBooking').onclick=()=>{let customer=$('bookCustomer').value.trim(),total=+$('bookTotal').value,advance=+$('bookAdvance').value;if(!customer||total<0||advance<0||advance>total)return alert('Check customer, total and advance');db.bookings.push({id:crypto.randomUUID(),customer,phone:$('bookPhone').value,type:$('bookType').value,date:$('bookDate').value,venue:$('bookVenue').value,total,advance,details:$('bookDetails').value});persist();['bookCustomer','bookPhone','bookDate','bookVenue','bookTotal','bookDetails'].forEach(id=>$(id).value='');$('bookAdvance').value='0'};
+
+function renderAll(){
+ $('staffRows').innerHTML=db.staff.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.phone)}</td><td>${esc(s.role)}</td><td>${money(s.wage)}</td><td><button class="danger" onclick="deleteRow('staff','${s.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No staff added</td></tr>';
+ $('attStaff').innerHTML=db.staff.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')||'<option value="">No staff</option>';
+ $('attendanceRows').innerHTML=db.attendance.slice().reverse().map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(a.staff)}</td><td>${esc(a.status)}</td><td><button class="danger" onclick="deleteRow('attendance','${a.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No attendance entries</td></tr>';
+ $('issueItem').innerHTML=db.items.map(i=>{let out=db.rentals.filter(r=>r.itemId===i.id).reduce((a,r)=>a+r.issued-r.returned,0);return `<option value="${i.id}">${esc(i.name)} (available ${i.total-out})</option>`}).join('')||'<option value="">No items</option>';
+ $('itemRows').innerHTML=db.items.map(i=>{let out=db.rentals.filter(r=>r.itemId===i.id).reduce((a,r)=>a+r.issued-r.returned,0);return `<tr><td>${esc(i.name)}</td><td>${i.total}</td><td>${i.total-out}</td><td>${money(i.rate)}</td><td>${esc(i.unit)}</td></tr>`}).join('')||'<tr><td colspan="5" class="empty">No items</td></tr>';
+ $('rentalRows').innerHTML=db.rentals.filter(r=>r.returned<r.issued).map(r=>`<tr><td>${esc(r.customer)}<br><small>${esc(r.date)} · Due ${esc(r.due||'—')}</small></td><td>${esc(r.item)}</td><td>${r.issued}</td><td>${r.returned}</td><td><b>${r.issued-r.returned}</b></td><td><button onclick="returnItem('${r.id}')">Enter return</button></td><td><span class="pill">Active</span></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No pending rentals</td></tr>';
+ $('returnRows').innerHTML=db.returns.slice().reverse().map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.customer)}</td><td>${esc(r.item)}</td><td>${r.qty}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No returns recorded</td></tr>';
+ $('bookingRows').innerHTML=db.bookings.slice().reverse().map(b=>`<tr><td>${esc(b.customer)}<br><small>${esc(b.venue)}</small></td><td>${esc(b.type)}<br><small>${esc(b.date)}</small></td><td>${esc(b.phone)}</td><td>${money(b.total)}</td><td>${money(b.advance)}</td><td><b>${money(b.total-b.advance)}</b></td><td><button class="danger" onclick="deleteRow('bookings','${b.id}')">Delete</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No bookings added</td></tr>';
+ $('bookingCount').textContent=db.bookings.length;$('statStaff').textContent=db.staff.length;$('statItems').textContent=db.items.length;$('statPending').textContent=db.rentals.reduce((a,r)=>a+r.issued-r.returned,0);$('statBookings').textContent=db.bookings.length;$('statDue').textContent=money(db.bookings.reduce((a,b)=>a+b.total-b.advance,0));$('statReturns').textContent=db.returns.length;
 }
-function select(g){selected=g;document.querySelector('#selectedName').textContent=g?g.userData.name:'No object selected';if(g){posX.value=g.position.x;posZ.value=g.position.z;scale.value=g.scale.x;rotation.value=THREE.MathUtils.radToDeg(g.rotation.y)}}
-document.querySelectorAll('.item').forEach(el=>el.addEventListener('click',()=>build(el.dataset.kind)));
-function resize(){const w=viewport.clientWidth,h=viewport.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(viewport);resize();
-canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(objects,true);if(hits.length){let o=hits[0].object;while(o.parent&&!o.userData.kind)o=o.parent;if(o.userData.kind)select(o)}});
-posX.oninput=()=>{if(selected)selected.position.x=+posX.value};posZ.oninput=()=>{if(selected)selected.position.z=+posZ.value};scale.oninput=()=>{if(selected)selected.scale.setScalar(+scale.value)};rotation.oninput=()=>{if(selected)selected.rotation.y=THREE.MathUtils.degToRad(+rotation.value)};
-delete.onclick=()=>{if(selected){scene.remove(selected);objects.splice(objects.indexOf(selected),1);select(null)}};
-duplicate.onclick=()=>{if(selected){const c=selected.clone(true);c.position.x+=.6;c.userData={...selected.userData};scene.add(c);objects.push(c);select(c)}};
-applyStage.onclick=()=>{stageW=Math.max(4,Math.min(16,+stageWidth.value||10));stageD=Math.max(2,Math.min(8,+stageDepth.value||4));makeStage()};
-reset.onclick=()=>{camera.position.set(10,8,13);controls.target.set(0,2,0);controls.update()};
-preview.onclick=()=>{document.querySelectorAll('aside').forEach(a=>a.style.display=a.style.display==='none'?'':'none');document.querySelector('.hint').textContent='CUSTOMER PREVIEW · DA EVENTS · White & Gold Premium'};
-save.onclick=()=>{const data={project:'DA EVENTS 3D Studio',stage:{width:stageW,depth:stageD},objects:objects.map(o=>({type:o.userData.kind,name:o.userData.name,position:o.position.toArray(),rotation:o.rotation.toArray(),scale:o.scale.toArray()}))};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='DA-Events-Christian-Wedding-Stage.json';a.click();URL.revokeObjectURL(a.href)};
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+window.deleteRow=deleteRow;window.returnItem=returnItem;renderAll();
+$('attDate').value=today();$('issueDate').value=today();
+
+/* BACKUP & EXPORT */
+window.exportBackup=()=>download('DA-EVENTS-Backup.json',JSON.stringify(db,null,2),'application/json');
+$('restoreFile').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!data.staff||!data.items||!data.bookings)throw Error();db=data;persist();alert('Backup restored')}catch{alert('Invalid backup file')}};
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+window.exportBookings=()=>{let rows=[['Customer','Phone','Event','Date','Venue','Total','Advance','Balance'],...db.bookings.map(b=>[b.customer,b.phone,b.type,b.date,b.venue,b.total,b.advance,b.total-b.advance])];download('DA-EVENTS-Bookings.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+
+/* THREE.JS STAGE DESIGNER */
+const canvas=$('scene'),viewport=$('viewport');let renderer,scene,camera,controls,stage,stageW=10,stageD=4,selected=null;const objects=[],raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+const gold=new THREE.MeshStandardMaterial({color:0xc8a45d,metalness:.7,roughness:.3}),white=new THREE.MeshStandardMaterial({color:0xf4f0e8,roughness:.55}),flowerMat=new THREE.MeshStandardMaterial({color:0xfffaf4}),green=new THREE.MeshStandardMaterial({color:0x667b57});
+function mesh(parent,geo,mat,pos){let m=new THREE.Mesh(geo,mat);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function makeStage(){if(stage)scene.remove(stage);stage=new THREE.Group();mesh(stage,new THREE.BoxGeometry(stageW,.35,stageD),white,[0,.18,0]);mesh(stage,new THREE.BoxGeometry(stageW+.05,.09,stageD+.05),gold,[0,.39,0]);mesh(stage,new THREE.BoxGeometry(stageW,.12,.16),gold,[0,.52,-stageD/2+.12]);scene.add(stage)}
+function build(kind){let g=new THREE.Group(),name=kind;
+ if(kind==='sofa'){name='Bride & Groom Sofa';mesh(g,new THREE.BoxGeometry(2.5,.35,.85),white,[0,.85,0]);mesh(g,new THREE.BoxGeometry(2.5,1,.22),white,[0,1.35,-.34]);for(let x of [-1.05,1.05])mesh(g,new THREE.BoxGeometry(.35,.8,.9),white,[x,1.15,0]);}
+ if(kind==='flower'){name='White Flower Arrangement';for(let i=0;i<15;i++){let a=i*2.4,r=.18+(i%4)*.09;mesh(g,new THREE.SphereGeometry(.2,12,10),flowerMat,[Math.cos(a)*r,.65+(i%5)*.13,Math.sin(a)*r])}for(let i=0;i<5;i++)mesh(g,new THREE.SphereGeometry(.12,10,8),green,[(i-2)*.18,.35,0])}
+ if(kind==='pillar'){name='Gold Decorative Pillar';mesh(g,new THREE.CylinderGeometry(.22,.28,2.5,20),gold,[0,1.25,0]);mesh(g,new THREE.CylinderGeometry(.34,.34,.15,20),gold,[0,.12,0]);mesh(g,new THREE.CylinderGeometry(.34,.34,.15,20),gold,[0,2.38,0])}
+ if(kind==='arch'){name='Gold Floral Arch';let arc=mesh(g,new THREE.TorusGeometry(1.65,.07,12,48,Math.PI),gold,[0,2.05,0]);arc.rotation.z=Math.PI;for(let i=0;i<16;i++){let a=Math.PI+i*Math.PI/15;mesh(g,new THREE.SphereGeometry(.16,12,10),flowerMat,[1.65*Math.cos(a),2.05+1.65*Math.sin(a),0])}}
+ if(kind==='cross'){name='Christian Cross';mesh(g,new THREE.BoxGeometry(.28,2.6,.18),gold,[0,1.8,0]);mesh(g,new THREE.BoxGeometry(1.55,.28,.2),gold,[0,2.2,0])}
+ if(kind==='light'){name='Warm Floor Light';mesh(g,new THREE.CylinderGeometry(.28,.36,.25,20),gold,[0,.13,0]);mesh(g,new THREE.SphereGeometry(.22,16,12),new THREE.MeshStandardMaterial({color:0xffe4a0,emissive:0xffb52e,emissiveIntensity:1.2}),[0,.38,0])}
+ g.userData={kind,name};g.position.set((Math.random()-.5)*3,.42,(Math.random()-.5)*1.6);scene.add(g);objects.push(g);selectObject(g)}
+function selectObject(g){selected=g;$('selectedName').textContent=g?g.userData.name:'No object selected';if(g){$('posX').value=g.position.x;$('posZ').value=g.position.z;$('objScale').value=g.scale.x;$('rotation').value=THREE.MathUtils.radToDeg(g.rotation.y)}}
+function init3D(){try{renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;scene=new THREE.Scene();scene.background=new THREE.Color(0x777777);camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(10,8,13);controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,2,0);controls.enableDamping=true;scene.add(new THREE.HemisphereLight(0xffffff,0x55505a,2));let key=new THREE.DirectionalLight(0xffedcc,3);key.position.set(-5,10,7);key.castShadow=true;scene.add(key);let floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x777777}));floor.rotation.x=-Math.PI/2;floor.position.y=-.13;scene.add(floor);makeStage();resize3D();function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate()}catch(e){$('viewport').innerHTML='<p style="padding:20px">3D preview could not start. Check internet access and WebGL support.</p>'}}
+function resize3D(){if(!renderer||!viewport)return;let w=viewport.clientWidth,h=viewport.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+init3D();new ResizeObserver(resize3D).observe(viewport);window.addEventListener('resize',resize3D);
+document.querySelectorAll('.decor').forEach(el=>el.onclick=()=>build(el.dataset.kind));
+canvas.addEventListener('pointerdown',e=>{if(!renderer)return;let r=canvas.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-(e.clientY-r.top)/r.height*2+1;raycaster.setFromCamera(pointer,camera);let hits=raycaster.intersectObjects(objects,true);if(hits.length){let o=hits[0].object;while(o.parent&&!o.userData.kind)o=o.parent;if(o.userData.kind)selectObject(o)}});
+$('posX').oninput=()=>{if(selected)selected.position.x=+$('posX').value};$('posZ').oninput=()=>{if(selected)selected.position.z=+$('posZ').value};$('objScale').oninput=()=>{if(selected)selected.scale.setScalar(+$('objScale').value)};$('rotation').oninput=()=>{if(selected)selected.rotation.y=THREE.MathUtils.degToRad(+$('rotation').value)};
+$('deleteObj').onclick=()=>{if(selected){scene.remove(selected);objects.splice(objects.indexOf(selected),1);selectObject(null)}};$('duplicateObj').onclick=()=>{if(selected){let c=selected.clone(true);c.position.x+=.6;c.userData={...selected.userData};scene.add(c);objects.push(c);selectObject(c)}};
+$('applyStage').onclick=()=>{stageW=Math.max(4,Math.min(16,+$('stageWidth').value||10));stageD=Math.max(2,Math.min(8,+$('stageDepth').value||4));makeStage()};
+$('resetView').onclick=()=>{camera.position.set(10,8,13);controls.target.set(0,2,0);controls.update()};
+$('customerPreview').onclick=()=>{let hidden=document.querySelectorAll('#stageLayout>.side');hidden.forEach(x=>x.classList.toggle('hide'));$('viewport').style.height=$('viewport').style.height==='80vh'?'600px':'80vh';resize3D()};
+function stageData(){return {project:'DA EVENTS 3D Studio',stage:{width:stageW,depth:stageD,theme:$('stageTheme').value},objects:objects.map(o=>({kind:o.userData.kind,name:o.userData.name,position:o.position.toArray(),rotation:o.rotation.toArray(),scale:o.scale.toArray()}))}}
+$('saveStage').onclick=()=>download('DA-EVENTS-Stage-Design.json',JSON.stringify(stageData(),null,2),'application/json');
+$('loadStage').onclick=()=>{let inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.onchange=async()=>{try{let d=JSON.parse(await inp.files[0].text());stageW=d.stage.width;stageD=d.stage.depth;$('stageWidth').value=stageW;$('stageDepth').value=stageD;$('stageTheme').value=d.stage.theme||'White & Gold Premium';makeStage();objects.splice(0).forEach(o=>scene.remove(o));d.objects.forEach(x=>{let g=build(x.kind);g.position.fromArray(x.position);g.rotation.fromArray(x.rotation);g.scale.fromArray(x.scale)});selectObject(null)}catch{alert('Invalid stage design file')}};inp.click()};
+
+/* VIDEO MEDIA WORKFLOW */
+let selectedMedia=[],musicUrl='';
+$('mediaFiles').onchange=()=>{selectedMedia=Array.from($('mediaFiles').files||[]);$('mediaList').innerHTML=selectedMedia.map((f,i)=>`<div style="padding:4px;border-bottom:1px solid #444"><button class="secondary" onclick="previewMedia(${i})">Preview</button> ${esc(f.name)} <small>(${(f.size/1048576).toFixed(1)} MB)</small></div>`).join('')||'No media selected';if(selectedMedia.length)previewMedia(0)};
+window.previewMedia=i=>{let f=selectedMedia[i];if(!f)return;let url=URL.createObjectURL(f);$('previewPlaceholder').classList.add('hide');$('videoPreview').classList.add('hide');$('imagePreview').classList.add('hide');if(f.type.startsWith('video/')){$('videoPreview').src=url;$('videoPreview').classList.remove('hide')}else{$('imagePreview').src=url;$('imagePreview').classList.remove('hide')}};
+$('saveReelProject').onclick=()=>{let p={project:'DA EVENTS Reels Edit Plan',files:selectedMedia.map(f=>({name:f.name,type:f.type,size:f.size})),template:$('reelTemplate').value,caption:$('reelCaption').value,transition:$('reelTransition').value,format:$('reelFormat').value,music:$('musicFile').files[0]?.name||''};download('DA-EVENTS-Reel-Project.json',JSON.stringify(p,null,2),'application/json');alert('Edit plan saved. Original media files are not embedded in this project file.')};
+$('downloadReelSettings').onclick=()=>$('saveReelProject').click();
 </script>
-</body></html>
+</body>
+</html>

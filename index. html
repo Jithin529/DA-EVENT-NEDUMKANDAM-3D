@@ -1,0 +1,1061 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<title>DA EVENTS — 3D Studio & Cloud Business Manager</title>
+
+<style>
+:root{
+ --gold:#c8a45d;--gold2:#ead39a;
+ --bg:#101010;--panel:#242424;--muted:#b8b8b8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font:14px Arial,sans-serif}
+button{border:1px solid #6e5a32;background:#302817;color:#f6e6bd;padding:10px 13px;border-radius:7px;cursor:pointer}
+button:hover{background:#4a3a20}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{
+ width:100%;background:#151515;color:white;border:1px solid #555;
+ border-radius:6px;padding:10px;margin-top:5px
+}
+label{display:block;color:#ccc;font-size:12px;margin:12px 0 5px}
+header{
+ min-height:62px;padding:10px 16px;background:#171717;
+ border-bottom:1px solid #393939;display:flex;
+ align-items:center;justify-content:space-between;gap:10px
+}
+.brand{font-weight:800;letter-spacing:2px;color:var(--gold2)}
+.brand small{display:block;color:#ddd;font-weight:400;letter-spacing:1px;font-size:10px;margin-top:4px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+#app{display:none}
+.layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 62px)}
+nav{background:#1b1b1b;padding:12px;border-right:1px solid #333}
+.navbtn{
+ width:100%;text-align:left;margin:4px 0;background:#242424;
+ border:1px solid #383838;color:#ddd
+}
+.navbtn.active{background:#3b3020;border-color:var(--gold);color:var(--gold2)}
+.content{padding:16px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+h2{color:var(--gold2);font-size:20px}
+h3{font-size:12px;color:var(--gold2);letter-spacing:1.2px}
+.panel{background:#242424;border:1px solid #414141;border-radius:9px;padding:14px;margin:12px 0}
+.muted{color:#aaa;font-size:12px;line-height:1.6}
+.gold{color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat{background:#242424;border:1px solid #444;border-radius:9px;padding:16px}
+.stat b{display:block;font-size:23px;color:var(--gold2);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:10px;border-bottom:1px solid #444;text-align:left}
+th{color:var(--gold2)}
+.tablewrap{overflow:auto}
+#loginScreen{
+ position:fixed;inset:0;background:#101010;z-index:99999;
+ display:flex;align-items:center;justify-content:center;padding:20px
+}
+.loginbox{
+ background:#242424;padding:25px;border:1px solid var(--gold);
+ border-radius:14px;width:100%;max-width:390px
+}
+.loginbox h2{text-align:center}
+.loginbox p{text-align:center;color:#ccc}
+#loginMessage{color:var(--gold2);font-size:12px;line-height:1.5}
+#viewport{
+ position:relative;background:radial-gradient(ellipse at center,#777 0,#333 50%,#171717 100%);
+ overflow:hidden;height:65vh;min-height:400px
+}
+#scene{width:100%;height:100%;display:block}
+.hint{position:absolute;left:12px;bottom:12px;background:#111c;padding:9px;border-radius:8px;font-size:11px}
+.studio{display:grid;grid-template-columns:190px minmax(0,1fr) 220px;gap:10px}
+.studiopanel{background:#1b1b1b;padding:10px;border:1px solid #333;border-radius:8px;overflow:auto}
+.item{padding:10px;background:#292929;border:1px solid #444;border-radius:8px;margin:7px 0;cursor:pointer}
+.item:hover{border-color:var(--gold)}
+.item span{display:block;color:#aaa;font-size:11px;margin-top:4px}
+.row{display:flex;gap:7px}
+.row button{flex:1}
+#selectedName{color:var(--gold2)}
+.notice{padding:12px;border:1px solid #66552e;background:#292416;border-radius:8px;color:#e8d39f;font-size:12px;line-height:1.6}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ nav{display:flex;overflow-x:auto;gap:5px;border-right:0;border-bottom:1px solid #333}
+ .navbtn{width:auto;min-width:max-content}
+ .studio{grid-template-columns:1fr}
+ #viewport{height:55vh}
+}
+@media(max-width:520px){
+ header{align-items:flex-start;flex-direction:column}
+ .content{padding:10px}
+ .brand{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+ <div class="loginbox">
+  <h2>DA EVENTS</h2>
+  <p>3D Studio · Cloud Business Manager</p>
+
+  <label>Email Address</label>
+  <input id="loginEmail" type="email" placeholder="Enter registered email" autocomplete="username">
+
+  <label>Password</label>
+  <input id="loginPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+
+  <button id="loginBtn" style="width:100%;margin-top:18px">LOGIN</button>
+  <p id="loginMessage"></p>
+ </div>
+</div>
+
+<!-- APPLICATION -->
+<div id="app">
+
+<header>
+ <div class="brand">
+  DA EVENTS
+  <small>3D STUDIO · CLOUD BUSINESS MANAGER</small>
+ </div>
+ <div class="actions">
+  <span id="userInfo" class="gold"></span>
+  <button id="logoutBtn">LOGOUT</button>
+ </div>
+</header>
+
+<div class="layout">
+
+<nav>
+ <button class="navbtn active" data-page="dashboard">Dashboard</button>
+ <button class="navbtn" data-page="studio">3D Stage Studio</button>
+ <button class="navbtn" data-page="bookings">Bookings</button>
+ <button class="navbtn" data-page="customers">Customers</button>
+ <button class="navbtn" data-page="billing">Billing</button>
+ <button class="navbtn" data-page="payments">Payments</button>
+ <button class="navbtn" data-page="staff">Staff Management</button>
+ <button class="navbtn" data-page="attendance">Attendance</button>
+ <button class="navbtn" data-page="salary">Salary & Advance</button>
+ <button class="navbtn" data-page="rentals">Rental Management</button>
+ <button class="navbtn" data-page="accounts">Business Accounts</button>
+ <button class="navbtn" data-page="settings">Settings</button>
+</nav>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+ <h2>DA EVENTS Dashboard</h2>
+ <p class="muted">Welcome to DA EVENTS Cloud Business Manager.</p>
+
+ <div class="grid">
+  <div class="stat">Bookings<b>Cloud module</b></div>
+  <div class="stat">Staff<b>Cloud module</b></div>
+  <div class="stat">Salary<b>Cloud module</b></div>
+  <div class="stat">Rental<b>Cloud module</b></div>
+ </div>
+
+ <div class="panel">
+  <h3>ACCOUNT INFORMATION</h3>
+  <p id="dashboardUser"></p>
+  <p id="dashboardRole" class="gold"></p>
+  <p class="muted">Organization: DA EVENTS</p>
+  <p class="muted">Database: Supabase Cloud</p>
+ </div>
+</section>
+
+<!-- 3D STUDIO -->
+<section id="studio" class="page">
+ <h2>3D Wedding Stage Studio</h2>
+ <p class="muted">White & Gold Premium · Christian Wedding Stage</p>
+
+ <div class="studio">
+  <div class="studiopanel">
+   <h3>ADD DECORATION</h3>
+   <div class="item" data-kind="sofa"><b>🤍 Bride & Groom Sofa</b><span>White stage sofa</span></div>
+   <div class="item" data-kind="flower"><b>🌸 Flower Arrangement</b><span>White floral cluster</span></div>
+   <div class="item" data-kind="pillar"><b>🏛 Gold Pillar</b><span>Decorative pillar</span></div>
+   <div class="item" data-kind="arch"><b>✨ Floral Arch</b><span>Gold arch with flowers</span></div>
+   <div class="item" data-kind="cross"><b>✝ Christian Cross</b><span>Gold cross backdrop</span></div>
+   <div class="item" data-kind="light"><b>💡 Floor Light</b><span>Warm stage light</span></div>
+   <p class="muted">Tap an item to add it to the stage.</p>
+  </div>
+
+  <div id="viewport">
+   <canvas id="scene"></canvas>
+   <div class="hint">Drag to rotate · Scroll to zoom · Tap an object to select</div>
+  </div>
+
+  <div class="studiopanel">
+   <h3>SELECTED OBJECT</h3>
+   <div class="panel">
+    <div id="selectedName">No object selected</div>
+    <label>Position X</label><input id="posX" type="range" min="-5" max="5" step=".1" value="0">
+    <label>Position Z</label><input id="posZ" type="range" min="-3" max="3" step=".1" value="0">
+    <label>Size</label><input id="scale" type="range" min=".5" max="2" step=".05" value="1">
+    <label>Rotation</label><input id="rotation" type="range" min="-180" max="180" step="5" value="0">
+    <div class="row">
+     <button id="deleteObject">Delete</button>
+     <button id="duplicateObject">Duplicate</button>
+    </div>
+   </div>
+
+   <h3>STAGE SETTINGS</h3>
+   <div class="panel">
+    <label>Stage width (metres)</label>
+    <input id="stageWidth" type="number" min="4" max="16" value="10">
+    <label>Stage depth (metres)</label>
+    <input id="stageDepth" type="number" min="2" max="8" value="4">
+    <label>Theme</label>
+    <select id="theme">
+     <option>White & Gold Premium</option>
+     <option>White & Green Floral</option>
+     <option>Ivory & Champagne</option>
+    </select>
+    <button id="applyStage" style="width:100%;margin-top:10px">Apply Stage Size</button>
+    <button id="resetView" style="width:100%;margin-top:8px">Reset View</button>
+    <button id="saveDesign" style="width:100%;margin-top:8px">Export Design JSON</button>
+    <button id="customerPreview" style="width:100%;margin-top:8px">Customer Preview</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- BUSINESS MODULES -->
+<section id="bookings" class="page">
+ <h2>Bookings Management</h2>
+ <div class="panel">
+  <p class="muted">Booking records stored in Supabase.</p>
+  <button class="loadTable" data-table="bookings">Refresh Bookings</button>
+  <div id="table-bookings"></div>
+ </div>
+</section>
+
+<section id="customers" class="page">
+ <h2>Customers</h2>
+ <div class="panel">
+  <button class="loadTable" data-table="customers">Refresh Customers</button>
+  <div id="table-customers"></div>
+ </div>
+</section>
+
+<section id="billing" class="page">
+ <h2>Billing & Invoices</h2>
+ <div class="panel">
+  <p class="muted">Billing records and invoice management.</p>
+  <button class="loadTable" data-table="business_accounts">Refresh Accounts</button>
+  <div id="table-business_accounts"></div>
+  <div class="notice">GST invoice generation and invoice numbering require the final billing schema and backend validation.</div>
+ </div>
+</section>
+
+<section id="payments" class="page">
+ <h2>Payment Management</h2>
+ <div class="panel">
+  <h3>PAYMENT RECORDS</h3>
+  <button class="loadTable" data-table="payments">Refresh Payments</button>
+  <div id="table-payments"></div>
+  <h3>UPI PAYMENT</h3>
+  <p class="muted">UPI QR and payment gateway configuration will be connected here.</p>
+  <div class="notice">Gateway: Online + Manual payment. Payment confirmation must be verified by a secure backend before marking an online payment successful.</div>
+ </div>
+</section>
+
+<section id="staff" class="page">
+ <h2>Staff Management</h2>
+ <div class="panel">
+  <button class="loadTable" data-table="staff">Refresh Staff</button>
+  <div id="table-staff"></div>
+ </div>
+ <div class="notice">Owner and Admin: Full access. Staff: Only permitted staff records and operations, subject to database RLS.</div>
+</section>
+
+<section id="attendance" class="page">
+ <h2>Staff Attendance</h2>
+ <div class="panel">
+  <button class="loadTable" data-table="attendance">Refresh Attendance</button>
+  <div id="table-attendance"></div>
+ </div>
+ <p class="muted">Attendance can later support manual entry and biometric-device integration.</p>
+</section>
+
+<section id="salary" class="page">
+ <h2>Salary & Advance</h2>
+ <div class="panel">
+  <h3>SALARY RECORDS</h3>
+  <button class="loadTable" data-table="salary_records">Refresh Salary</button>
+  <div id="table-salary_records"></div>
+  <h3>ADVANCE RECORDS</h3>
+  <button class="loadTable" data-table="salary_advances">Refresh Advances</button>
+  <div id="table-salary_advances"></div>
+ </div>
+ <p class="muted">Salary types: Monthly, Daily and Event-based.</p>
+</section>
+
+<section id="rentals" class="page">
+ <h2>Rental & Hiring Management</h2>
+ <div class="panel">
+  <h3>RENTAL ITEMS / STOCK</h3>
+  <button class="loadTable" data-table="rental_items">Refresh Items</button>
+  <div id="table-rental_items"></div>
+  <h3>RENTAL RECORDS</h3>
+  <button class="loadTable" data-table="rentals">Refresh Rentals</button>
+  <div id="table-rentals"></div>
+  <h3>RENTAL LINES</h3>
+  <button class="loadTable" data-table="rental_lines">Refresh Rental Lines</button>
+  <div id="table-rental_lines"></div>
+  <h3>RETURN HISTORY</h3>
+  <button class="loadTable" data-table="rental_returns">Refresh Returns</button>
+  <div id="table-rental_returns"></div>
+ </div>
+ <div class="notice">
+  Supports the planned workflow: dispatch, partial return, pending items,
+  damaged/missing items, balance and stock updates. Actual transaction forms
+  will be connected after confirming the exact table columns.
+ </div>
+</section>
+
+<section id="accounts" class="page">
+ <h2>Business Accounts</h2>
+ <div class="panel">
+  <p class="muted">DA Accounts and Zoho Books can be maintained together.</p>
+  <button class="loadTable" data-table="business_accounts">Refresh Accounts</button>
+  <div id="table-business_accounts"></div>
+  <div class="notice">Zoho Books: Manual update workflow. No Zoho API connection is being used.</div>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <h2>Settings & Access</h2>
+ <div class="panel">
+  <h3>USER DETAILS</h3>
+  <p id="settingsEmail"></p>
+  <p id="settingsRole" class="gold"></p>
+  <p class="muted">Organization ID: 3f494272-0e1b-415a-a25c-8e06638986b8</p>
+ </div>
+ <div class="panel">
+  <h3>ACCESS RULES</h3>
+  <p>Ameer – Owner</p>
+  <p>Jithin – Admin</p>
+  <p>Bibin – Staff</p>
+  <p class="muted">Owner and Admin have the same full access. Staff access is restricted by role and Supabase RLS policies.</p>
+ </div>
+</section>
+
+</div>
+</div>
+</div>
+
+<!-- SUPABASE + THREE.JS -->
+<script type="module">
+
+import { createClient } from
+'https://esm.sh/@supabase/supabase-js@2';
+
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+import { OrbitControls } from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+/* =========================================
+   SUPABASE CONFIGURATION
+========================================= */
+
+const SUPABASE_URL =
+'https://eykvwnifhlcnrxsykiux.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_gCck5nMteyRr4wYeJgd5YA_pPkBRAfr';
+
+const ORG_ID =
+'3f494272-0e1b-415a-a25c-8e06638986b8';
+
+const supabase = createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY,
+ {
+  auth:{
+   persistSession:true,
+   autoRefreshToken:true,
+   detectSessionInUrl:true
+  }
+ }
+);
+
+/* =========================================
+   AUTHENTICATION & ROLE ACCESS
+========================================= */
+
+let currentUser=null;
+let currentRole=null;
+
+const loginScreen=document.getElementById('loginScreen');
+const app=document.getElementById('app');
+const loginMessage=document.getElementById('loginMessage');
+const loginBtn=document.getElementById('loginBtn');
+
+const roleNames={
+ owner:'OWNER',
+ admin:'ADMIN',
+ staff:'STAFF'
+};
+
+function showMessage(message){
+ loginMessage.textContent=message;
+}
+
+function showApplication(user,role){
+ currentUser=user;
+ currentRole=role;
+
+ loginScreen.style.display='none';
+ app.style.display='block';
+
+ const name=user.email || 'User';
+ document.getElementById('userInfo').textContent=
+ name+' · '+roleNames[role];
+
+ document.getElementById('dashboardUser').textContent=
+ 'Logged in: '+name;
+
+ document.getElementById('dashboardRole').textContent=
+ 'Role: '+roleNames[role];
+
+ document.getElementById('settingsEmail').textContent=
+ 'Email: '+name;
+
+ document.getElementById('settingsRole').textContent=
+ 'Access: '+roleNames[role];
+
+ applyRoleAccess();
+}
+
+function applyRoleAccess(){
+ const staffPages=[
+  'dashboard',
+  'studio',
+  'bookings',
+  'attendance',
+  'rentals'
+ ];
+
+ document.querySelectorAll('.navbtn').forEach(btn=>{
+  const page=btn.dataset.page;
+
+  if(currentRole==='staff'){
+   btn.style.display=staffPages.includes(page)?'block':'none';
+  }else{
+   btn.style.display='block';
+  }
+ });
+}
+
+async function checkMembership(user){
+ const {data,error}=await supabase
+  .from('organization_members')
+  .select('role')
+  .eq('org_id',ORG_ID)
+  .eq('user_id',user.id)
+  .maybeSingle();
+
+ if(error){
+  throw new Error(
+   'Membership check failed: '+error.message
+  );
+ }
+
+ if(!data || !data.role){
+  throw new Error(
+   'Your account is not registered in DA EVENTS organization_members. Contact Owner.'
+  );
+ }
+
+ const role=String(data.role).toLowerCase();
+
+ if(!['owner','admin','staff'].includes(role)){
+  throw new Error('Invalid account role.');
+ }
+
+ return role;
+}
+
+async function activateSession(session){
+ if(!session){
+  currentUser=null;
+  currentRole=null;
+  app.style.display='none';
+  loginScreen.style.display='flex';
+  return;
+ }
+
+ try{
+  const role=await checkMembership(session.user);
+  showApplication(session.user,role);
+ }catch(error){
+  await supabase.auth.signOut();
+  showMessage(error.message);
+ }
+}
+
+loginBtn.addEventListener('click',async()=>{
+ const email=document.getElementById('loginEmail').value.trim();
+ const password=document.getElementById('loginPassword').value;
+
+ if(!email || !password){
+  showMessage('Please enter email and password.');
+  return;
+ }
+
+ loginBtn.disabled=true;
+ showMessage('Connecting to secure cloud login...');
+
+ try{
+  const {data,error}=await supabase.auth.signInWithPassword({
+   email,password
+  });
+
+  if(error) throw error;
+
+  await activateSession(data.session);
+
+ }catch(error){
+  showMessage('Login failed: '+error.message);
+ }finally{
+  loginBtn.disabled=false;
+ }
+});
+
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+ await supabase.auth.signOut();
+ currentUser=null;
+ currentRole=null;
+ app.style.display='none';
+ loginScreen.style.display='flex';
+ showMessage('Logged out successfully.');
+});
+
+supabase.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_IN' || event==='INITIAL_SESSION'){
+  if(session){
+   setTimeout(()=>activateSession(session),0);
+  }
+ }
+});
+
+const {data:sessionData}=await supabase.auth.getSession();
+
+if(sessionData.session){
+ await activateSession(sessionData.session);
+}
+
+/* =========================================
+   PAGE NAVIGATION
+========================================= */
+
+document.querySelectorAll('.navbtn').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const page=btn.dataset.page;
+
+  document.querySelectorAll('.page').forEach(p=>{
+   p.classList.remove('active');
+  });
+
+  document.querySelectorAll('.navbtn').forEach(b=>{
+   b.classList.remove('active');
+  });
+
+  document.getElementById(page).classList.add('active');
+  btn.classList.add('active');
+
+  if(page==='studio'){
+   setTimeout(resize,100);
+  }
+ });
+});
+
+/* =========================================
+   CLOUD TABLE VIEW
+   Read-only display; database RLS applies.
+========================================= */
+
+const allowedTables=[
+ 'bookings',
+ 'customers',
+ 'business_accounts',
+ 'payments',
+ 'staff',
+ 'attendance',
+ 'salary_records',
+ 'salary_advances',
+ 'rental_items',
+ 'rentals',
+ 'rental_lines',
+ 'rental_returns'
+];
+
+function safeText(value){
+ if(value===null || value===undefined) return '';
+ if(typeof value==='object') return JSON.stringify(value);
+ return String(value);
+}
+
+async function loadTable(table){
+ if(!currentUser || !allowedTables.includes(table)) return;
+
+ const target=document.getElementById('table-'+table);
+ if(!target) return;
+
+ target.innerHTML='<p class="muted">Loading cloud records...</p>';
+
+ try{
+  const {data,error}=await supabase
+   .from(table)
+   .select('*')
+   .limit(50);
+
+  if(error) throw error;
+
+  if(!data || data.length===0){
+   target.innerHTML='<p class="muted">No records available or access restricted.</p>';
+   return;
+  }
+
+  const columns=Object.keys(data[0]);
+
+  const tableElement=document.createElement('table');
+  const thead=document.createElement('thead');
+  const headerRow=document.createElement('tr');
+
+  columns.forEach(column=>{
+   const th=document.createElement('th');
+   th.textContent=column;
+   headerRow.appendChild(th);
+  });
+
+  thead.appendChild(headerRow);
+  tableElement.appendChild(thead);
+
+  const tbody=document.createElement('tbody');
+
+  data.forEach(record=>{
+   const tr=document.createElement('tr');
+
+   columns.forEach(column=>{
+    const td=document.createElement('td');
+    td.textContent=safeText(record[column]);
+    tr.appendChild(td);
+   });
+
+   tbody.appendChild(tr);
+  });
+
+  tableElement.appendChild(tbody);
+
+  target.innerHTML='';
+  const wrap=document.createElement('div');
+  wrap.className='tablewrap';
+  wrap.appendChild(tableElement);
+  target.appendChild(wrap);
+
+ }catch(error){
+  target.innerHTML=
+   '<p class="muted">Unable to load records: '+
+   safeText(error.message)+'</p>';
+ }
+}
+
+document.querySelectorAll('.loadTable').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  loadTable(btn.dataset.table);
+ });
+});
+
+/* =========================================
+   THREE.JS 3D STAGE STUDIO
+========================================= */
+
+const canvas=document.querySelector('#scene');
+const viewport=document.querySelector('#viewport');
+
+const renderer=new THREE.WebGLRenderer({
+ canvas,antialias:true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x777777);
+
+const camera=new THREE.PerspectiveCamera(42,1,.1,100);
+camera.position.set(10,8,13);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,2,0);
+controls.enableDamping=true;
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x55505a,2));
+
+const key=new THREE.DirectionalLight(0xffedcc,3);
+key.position.set(-5,10,7);
+key.castShadow=true;
+scene.add(key);
+
+const fill=new THREE.PointLight(0xffffff,90,30);
+fill.position.set(4,6,-4);
+scene.add(fill);
+
+const gold=new THREE.MeshStandardMaterial({
+ color:0xc8a45d,metalness:.72,roughness:.28
+});
+
+const white=new THREE.MeshStandardMaterial({
+ color:0xf4f0e8,roughness:.55
+});
+
+const flowerMat=new THREE.MeshStandardMaterial({
+ color:0xfffaf4,roughness:.8
+});
+
+const green=new THREE.MeshStandardMaterial({
+ color:0x667b57,roughness:.8
+});
+
+const floor=new THREE.Mesh(
+ new THREE.PlaneGeometry(200,200),
+ new THREE.MeshStandardMaterial({color:0x777777,roughness:1})
+);
+
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.13;
+floor.receiveShadow=true;
+scene.add(floor);
+
+let stageW=10,stageD=4,stage;
+
+function makeStage(){
+ if(stage)scene.remove(stage);
+
+ stage=new THREE.Group();
+
+ const base=new THREE.Mesh(
+  new THREE.BoxGeometry(stageW,.35,stageD),white
+ );
+ base.position.y=.18;
+ base.receiveShadow=true;
+ base.castShadow=true;
+ stage.add(base);
+
+ const trim=new THREE.Mesh(
+  new THREE.BoxGeometry(stageW+.05,.09,stageD+.05),gold
+ );
+ trim.position.y=.39;
+ stage.add(trim);
+
+ const back=new THREE.Mesh(
+  new THREE.BoxGeometry(stageW,.12,.16),gold
+ );
+ back.position.set(0,.52,-stageD/2+.12);
+ stage.add(back);
+
+ scene.add(stage);
+}
+
+makeStage();
+
+const objects=[];
+let selected=null;
+
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+function addMesh(parent,geo,material,pos){
+ const mesh=new THREE.Mesh(geo,material);
+ mesh.position.set(...pos);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+
+function build(kind){
+ const group=new THREE.Group();
+ let name=kind;
+
+ if(kind==='sofa'){
+  name='Bride & Groom Sofa';
+
+  addMesh(group,new THREE.BoxGeometry(2.5,.35,.85),white,[0,.85,0]);
+  addMesh(group,new THREE.BoxGeometry(2.5,1,.22),white,[0,1.35,-.34]);
+
+  for(const x of [-1.05,1.05]){
+   addMesh(group,new THREE.BoxGeometry(.35,.8,.9),white,[x,1.15,0]);
+  }
+
+  for(const x of [-.95,.95]){
+   addMesh(group,new THREE.CylinderGeometry(.06,.06,.55,12),gold,[x,.45,.25]);
+  }
+ }
+
+ if(kind==='flower'){
+  name='White Flower Arrangement';
+
+  for(let i=0;i<13;i++){
+   const a=i*2.4;
+   const r=.18+(i%4)*.09;
+
+   addMesh(group,new THREE.SphereGeometry(.22,12,10),
+    flowerMat,[Math.cos(a)*r,.65+(i%5)*.13,Math.sin(a)*r]);
+  }
+
+  for(let i=0;i<5;i++){
+   addMesh(group,new THREE.SphereGeometry(.12,10,8),
+    green,[(i-2)*.18,.35,0]);
+  }
+ }
+
+ if(kind==='pillar'){
+  name='Gold Decorative Pillar';
+
+  addMesh(group,new THREE.CylinderGeometry(.22,.28,2.5,20),gold,[0,1.25,0]);
+  addMesh(group,new THREE.CylinderGeometry(.34,.34,.15,20),gold,[0,.12,0]);
+  addMesh(group,new THREE.CylinderGeometry(.34,.34,.15,20),gold,[0,2.38,0]);
+ }
+
+ if(kind==='arch'){
+  name='Gold Floral Arch';
+
+  const curve=new THREE.TorusGeometry(1.65,.07,12,48,Math.PI);
+  const arc=addMesh(group,curve,gold,[0,2.05,0]);
+  arc.rotation.z=Math.PI;
+
+  for(let i=0;i<16;i++){
+   const a=Math.PI+i*Math.PI/15;
+
+   addMesh(group,new THREE.SphereGeometry(.16,12,10),
+    flowerMat,[1.65*Math.cos(a),2.05+1.65*Math.sin(a),0]);
+  }
+ }
+
+ if(kind==='cross'){
+  name='Christian Cross';
+
+  addMesh(group,new THREE.BoxGeometry(.28,2.6,.18),gold,[0,1.8,0]);
+  addMesh(group,new THREE.BoxGeometry(1.55,.28,.2),gold,[0,2.2,0]);
+ }
+
+ if(kind==='light'){
+  name='Warm Floor Light';
+
+  addMesh(group,new THREE.CylinderGeometry(.28,.36,.25,20),gold,[0,.13,0]);
+
+  addMesh(group,new THREE.SphereGeometry(.22,16,12),
+   new THREE.MeshStandardMaterial({
+    color:0xffe4a0,
+    emissive:0xffb52e,
+    emissiveIntensity:1.2
+   }),[0,.38,0]);
+ }
+
+ group.userData={kind,name};
+ group.position.set(
+  (Math.random()-.5)*3,
+  .42,
+  (Math.random()-.5)*1.6
+ );
+
+ scene.add(group);
+ objects.push(group);
+ selectObject(group);
+
+ return group;
+}
+
+function selectObject(group){
+ selected=group;
+
+ document.getElementById('selectedName').textContent=
+ group?group.userData.name:'No object selected';
+
+ if(group){
+  document.getElementById('posX').value=group.position.x;
+  document.getElementById('posZ').value=group.position.z;
+  document.getElementById('scale').value=group.scale.x;
+  document.getElementById('rotation').value=
+   THREE.MathUtils.radToDeg(group.rotation.y);
+ }
+}
+
+document.querySelectorAll('.item[data-kind]').forEach(item=>{
+ item.addEventListener('click',()=>{
+  build(item.dataset.kind);
+ });
+});
+
+function resize(){
+ if(!viewport || viewport.clientWidth===0)return;
+
+ const w=viewport.clientWidth;
+ const h=viewport.clientHeight;
+
+ renderer.setSize(w,h,false);
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+}
+
+window.addEventListener('resize',resize);
+new ResizeObserver(resize).observe(viewport);
+resize();
+
+canvas.addEventListener('pointerdown',event=>{
+ const rect=canvas.getBoundingClientRect();
+
+ pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+ pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+
+ raycaster.setFromCamera(pointer,camera);
+
+ const hits=raycaster.intersectObjects(objects,true);
+
+ if(hits.length){
+  let object=hits[0].object;
+
+  while(object.parent && !object.userData.kind){
+   object=object.parent;
+  }
+
+  if(object.userData.kind)selectObject(object);
+ }
+});
+
+document.getElementById('posX').oninput=event=>{
+ if(selected)selected.position.x=+event.target.value;
+};
+
+document.getElementById('posZ').oninput=event=>{
+ if(selected)selected.position.z=+event.target.value;
+};
+
+document.getElementById('scale').oninput=event=>{
+ if(selected)selected.scale.setScalar(+event.target.value);
+};
+
+document.getElementById('rotation').oninput=event=>{
+ if(selected){
+  selected.rotation.y=THREE.MathUtils.degToRad(+event.target.value);
+ }
+};
+
+document.getElementById('deleteObject').onclick=()=>{
+ if(!selected)return;
+
+ scene.remove(selected);
+
+ const index=objects.indexOf(selected);
+ if(index>=0)objects.splice(index,1);
+
+ selectObject(null);
+};
+
+document.getElementById('duplicateObject').onclick=()=>{
+ if(!selected)return;
+
+ const copy=selected.clone(true);
+ copy.position.x+=.6;
+ copy.userData={...selected.userData};
+
+ scene.add(copy);
+ objects.push(copy);
+ selectObject(copy);
+};
+
+document.getElementById('applyStage').onclick=()=>{
+ stageW=Math.max(4,Math.min(16,
+  +document.getElementById('stageWidth').value||10));
+
+ stageD=Math.max(2,Math.min(8,
+  +document.getElementById('stageDepth').value||4));
+
+ makeStage();
+};
+
+document.getElementById('resetView').onclick=()=>{
+ camera.position.set(10,8,13);
+ controls.target.set(0,2,0);
+ controls.update();
+};
+
+document.getElementById('customerPreview').onclick=()=>{
+ const sidePanels=document.querySelectorAll('.studiopanel');
+
+ sidePanels.forEach(panel=>{
+  panel.style.display=
+   panel.style.display==='none'?'':'none';
+ });
+
+ const hint=document.querySelector('.hint');
+
+ hint.textContent=
+  hint.textContent.includes('CUSTOMER PREVIEW')
+  ?'Drag to rotate · Scroll to zoom · Tap an object to select'
+  :'CUSTOMER PREVIEW · DA EVENTS · White & Gold Premium';
+
+ setTimeout(resize,100);
+};
+
+/* =========================================
+   EXPORT 3D DESIGN
+========================================= */
+
+document.getElementById('saveDesign').onclick=()=>{
+ const data={
+  project:'DA EVENTS 3D Studio',
+  stage:{
+   width:stageW,
+   depth:stageD,
+   theme:document.getElementById('theme').value
+  },
+  objects:objects.map(object=>({
+   type:object.userData.kind,
+   name:object.userData.name,
+   position:object.position.toArray(),
+   rotation:object.rotation.toArray(),
+   scale:object.scale.toArray()
+  }))
+ };
+
+ const blob=new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:'application/json'}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+
+ a.href=url;
+ a.download='DA-Events-Christian-Wedding-Stage.json';
+ a.click();
+
+ URL.revokeObjectURL(url);
+};
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+function animate(){
+ requestAnimationFrame(animate);
+ controls.update();
+ renderer.render(scene,camera);
+}
+
+animate();
+
+</script>
+</body>
+</html>

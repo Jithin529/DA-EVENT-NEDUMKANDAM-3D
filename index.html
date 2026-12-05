@@ -7,6 +7,18 @@
 <style>
 :root{--gold:#c8a45d;--ink:#171717;--panel:#242424;--muted:#b8b8b8}
 *{box-sizing:border-box}body{margin:0;background:#101010;color:#fff;font:14px Arial,sans-serif}
+<div id="loginScreen" style="position:fixed;inset:0;background:#101010;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#242424;padding:25px;border:1px solid #c8a45d;border-radius:14px;width:100%;max-width:380px">
+    <h2 style="color:#e4c77e;text-align:center">DA EVENTS</h2>
+    <p style="text-align:center;color:white">Cloud Business Manager</p>
+    <label>Email</label>
+    <input id="loginEmail" type="email" placeholder="Enter email">
+    <label>Password</label>
+    <input id="loginPassword" type="password" placeholder="Enter password">
+    <button id="loginBtn" style="width:100%;margin-top:18px">LOGIN</button>
+    <p id="loginMessage" style="color:#e4c77e;text-align:center"></p>
+  </div>
+</div>
 header{height:62px;padding:10px 18px;background:#171717;border-bottom:1px solid #393939;display:flex;align-items:center;justify-content:space-between}
 .brand{font-weight:800;letter-spacing:2px;color:#e4c77e}.brand small{display:block;color:#ddd;font-weight:400;letter-spacing:1px;font-size:10px;margin-top:3px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid #6e5a32;background:#302817;color:#f6e6bd;padding:9px 12px;border-radius:7px;cursor:pointer}button:hover{background:#4a3a20}

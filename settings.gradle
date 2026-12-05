@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 
 rootProject.name = 'DA_EVENTS_3D_Studio'
 include ':app'
+
